@@ -5,12 +5,10 @@ const home_routes = require('./routes/home.routes');
 const noteRoutes = require("./routes/note.routes");
 const connectTOdb = require('./db/db');
 const cookies = require('cookie-parser');
-const path = require("path");
 connectTOdb();
 
 app.use(express.json());
 app.use(cookies());
-app.use(express.static(path.join(__dirname, '../public')));
 
 app.use("/api/v1/notes", noteRoutes);
 app.use('/api/auth', auth_routes);
